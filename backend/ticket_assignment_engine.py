@@ -1,3 +1,10 @@
+from backend.llm_classifier import (
+    classify_ticket_llm
+)
+
+from backend.ticket_classifier import (
+    classify_ticket
+)
 from backend.ticket_classifier import (
     classify_ticket
 )
@@ -21,9 +28,32 @@ def recommend_assignee(
     # print(f"Task Type: {task_type}")
     # print(f"Eligible Engineers: {len(eligible_names)}")
     # print(f"Recommendations: {len(recommendations)}")
-    task_type = classify_ticket(
-    query
+    # task_type = classify_ticket(
+    # query
+    # )
+    try:
+
+        task_type = classify_ticket_llm(
+            query
+        )
+
+    except Exception as e:
+
+        print(
+            f"LLM failed: {e}"
+        )
+
+        task_type = classify_ticket(
+            query
+    #     print(
+    # f"LLM classified as: {task_type}"
+    #        )
 )
+        print(
+     f"LLM classified as: {task_type}"
+             
+    )
+        
     eligible_engineers = (
     get_eligible_engineers(
         task_type
