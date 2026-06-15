@@ -40,3 +40,35 @@ def recommend(
     )
 
     return result
+
+class TicketRequest(BaseModel):
+    description: str
+@app.post("/recommend-batch")
+def recommend_batch(
+    requests: list[TicketRequest]
+):
+
+    results = []
+
+    for request in requests:
+
+        result = recommend_assignee(
+            request.description
+        )
+
+        results.append(result)
+
+    return results
+
+
+    
+
+# @app.post("/recommend-batch")
+# def recommend_batch(
+#     requests: list
+# ):
+
+#     print(type(requests))
+#     print(requests)
+
+#     return {"received": len(requests)}

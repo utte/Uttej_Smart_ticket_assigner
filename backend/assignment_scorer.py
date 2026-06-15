@@ -4,6 +4,11 @@ from backend.embedding_cache import (
     historical_df,
      historical_embeddings)
 
+from backend.embedding_cache import (
+    historical_df,
+    historical_embeddings
+)
+
 from backend.skills_matcher import (
     get_eligible_engineers
 )
