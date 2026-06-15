@@ -18,9 +18,9 @@ from backend.assignment_scorer import (
 def recommend_assignee(
     query
 ):
-    print(f"Task Type: {task_type}")
-    print(f"Eligible Engineers: {len(eligible_names)}")
-    print(f"Recommendations: {len(recommendations)}")
+    #print(f"Task Type: {task_type}")
+    #print(f"Eligible Engineers: {len(eligible_names)}")
+    #print(f"Recommendations: {len(recommendations)}")
     task_type = classify_ticket(
     query
 )
