@@ -1,10 +1,11 @@
+print("TICKET_ASSIGNMENT_ENGINE LOADED")
 from backend.llm_classifier import (
     classify_ticket_llm
 )
 
-from backend.ticket_classifier import (
-    classify_ticket
-)
+# from backend.ticket_classifier import (
+#     classify_ticket
+# )
 from backend.ticket_classifier import (
     classify_ticket
 )
@@ -25,6 +26,7 @@ from backend.assignment_scorer import (
 def recommend_assignee(
     query
 ):
+    print("RECOMMEND_ASSIGNEE CALLED")
     # print(f"Task Type: {task_type}")
     # print(f"Eligible Engineers: {len(eligible_names)}")
     # print(f"Recommendations: {len(recommendations)}")
@@ -36,6 +38,10 @@ def recommend_assignee(
         task_type = classify_ticket_llm(
             query
         )
+        print("=" * 50)
+        print("QUERY:", query)
+        print("TASK TYPE:", task_type)
+        print("=" * 50)
 
     except Exception as e:
 
@@ -49,10 +55,16 @@ def recommend_assignee(
     # f"LLM classified as: {task_type}"
     #        )
 )
+        print("=" * 50)
+        print("QUERY:", query)
+        print("TASK TYPE:", task_type)
+        print("=" * 50)
+
         print(
      f"LLM classified as: {task_type}"
              
     )
+        
         
     eligible_engineers = (
     get_eligible_engineers(

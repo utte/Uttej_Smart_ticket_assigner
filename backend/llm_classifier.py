@@ -1,38 +1,24 @@
 # backend/llm_classifier.py
-
 import requests
 
-def classify_ticket_llm(text):
+OLLAMA_URL = "http://localhost:11434/api/generate"
 
-    prompt = f"""
-Classify this cybersecurity ticket.
+MODEL_NAME = "llama3"
 
-Allowed categories:
+def classify_ticket_llm(prompt):
 
-vit_creation
-testrun_creation
-defect_creation
-false_positive
-scan_onboarding
-other
-
-Return ONLY category name.
-
-Ticket:
-{text}
-"""
 
     response = requests.post(
-        "http://localhost:11434/api/generate",
+        OLLAMA_URL,
         json={
-            "model": "llama3",
+            "model": MODEL_NAME,
             "prompt": prompt,
-            "stream": False
+            "stream": False,
+            "timeout": 60
         }
     )
 
     return (
         response.json()["response"]
         .strip()
-        .lower()
     )

@@ -8,6 +8,8 @@ from backend.ticket_text_builder import (
     build_ticket_text
 )
 
+EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 EXCEL_FILE = (
@@ -16,8 +18,9 @@ EXCEL_FILE = (
     / "Ticket_Assignment_Hackathon_Dataset.xlsx"
 )
 
+
 model = SentenceTransformer(
-    "all-MiniLM-L6-v2"
+    EMBEDDING_MODEL
 )
 
 
@@ -56,7 +59,7 @@ def search_similar_tickets(
     query,
     historical_df,
     historical_embeddings,
-    top_k=20
+    DEFAULT_TOP_K = 20
 ):
 
     query_embedding = model.encode(
@@ -79,12 +82,14 @@ def search_similar_tickets(
         row = historical_df.iloc[idx]
 
         results.append({
-            "sctask": row["SCTASK"],
-            "assignee": row["Assignee"],
+            "sctask": row["SCTASK Number"],
+            "assignee": row["Assigned To"],
             "description": row["Description"],
-            "similarity": float(
-                scores[idx]
-            )
+            "task_type": row["Task Type"],
+            "category": row["Category"],
+            "service_stream": row["Service Stream"],
+            "additional_comments": row["Additional Comments"],
+            "similarity": float(scores[idx])
         })
 
     return results
