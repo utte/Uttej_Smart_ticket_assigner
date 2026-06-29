@@ -59,7 +59,7 @@ def search_similar_tickets(
     query,
     historical_df,
     historical_embeddings,
-    DEFAULT_TOP_K = 20
+    top_k=20
 ):
 
     query_embedding = model.encode(

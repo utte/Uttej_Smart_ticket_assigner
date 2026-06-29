@@ -19,7 +19,7 @@ from backend.historical_search import (
 #     get_workload_map
 # )
 
-TOP_K = 20
+DEFAULT_TOP_K = 20
 WORKLOAD_LIMIT = 13
 def get_historical_expertise(query):
 
@@ -27,7 +27,7 @@ def get_historical_expertise(query):
         query,
         historical_df,
         historical_embeddings,
-        top_k=TOP_K
+        top_k=DEFAULT_TOP_K
     )
 
     counter = Counter()
@@ -107,18 +107,27 @@ if __name__ == "__main__":
     print(
         f"\nDetected Task Type: {task_type}"
     )
-
+    print("=" * 60)
+    print("LLM OUTPUT")
+    print(task_type)
+    print("=" * 60)
+    
     eligible_engineers = (
         get_eligible_engineers(
             task_type
         )
     )
+    print("Eligible Engineers")
+    print(eligible_engineers)
 
     eligible_names = {
         engineer["engineer"]
         for engineer in eligible_engineers
     }
-
+    
+    print("Eligible Names")
+    print(eligible_names)
+    
     print(
         f"\nEligible Engineers: {len(eligible_names)}"
     )
