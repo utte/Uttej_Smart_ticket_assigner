@@ -24,14 +24,23 @@ def get_eligible_engineers(task_type):
         skills = str(
             row["Task_Skills"]
         ).lower()
+        print("Searching for :", repr(task_type.lower()))
+        print("Against       :", repr(skills))
 
         if task_type.lower() in skills:
-
+            print("MATCH FOUND:", row["Engineer"])
             eligible.append({
                 "engineer": row["Engineer"],
                 "role": row["Role"],
                 "pod": row["Pod"]
             })
+        # if task_type.lower() in skills:
+
+        #     eligible.append({
+        #         "engineer": row["Engineer"],
+        #         "role": row["Role"],
+        #         "pod": row["Pod"]
+        #     })
 
     return eligible
 
