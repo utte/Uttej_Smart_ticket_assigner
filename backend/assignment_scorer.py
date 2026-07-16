@@ -1,5 +1,5 @@
 from collections import Counter
-from backend.ticket_classifier import classify_ticket
+# from backend.ticket_classifier import classify_ticket
 from backend.embedding_cache import (
     historical_df,
      historical_embeddings)
@@ -7,24 +7,27 @@ from backend.embedding_cache import (
 from backend.skills_matcher import (
     get_eligible_engineers
 )
-from backend.candidate_recommender import (
-    load_historical_data,
-    generate_historical_embeddings,
+from backend.historical_search import (
     search_similar_tickets
 )
+# from Uttej_Smart_ticket_assigner.backend.Test.candidate_recommender import (
+#     # load_historical_data,
+#     # generate_historical_embeddings,
+#     search_similar_tickets
+# )
+# from backend.workload_calculator import (
+#     get_workload_map
+# )
 
-from backend.workload_calculator import (
-    get_workload_map
-)
-
-
+DEFAULT_TOP_K = 20
+WORKLOAD_LIMIT = 13
 def get_historical_expertise(query):
 
     results = search_similar_tickets(
         query,
         historical_df,
         historical_embeddings,
-        top_k=20
+        top_k=DEFAULT_TOP_K
     )
 
     counter = Counter()
@@ -44,8 +47,8 @@ def score_candidates(
     recommendations = []
 
     max_workload = max(
-        workload_map.values()
-    )
+        workload_map.values(),
+        default=1)
 
     for engineer, expertise in (
         expertise_counter.items()
@@ -68,7 +71,7 @@ def score_candidates(
             ((1 - workload_ratio) * 5)
         )
 
-        if workload >= 13:
+        if workload >= WORKLOAD_LIMIT:
             score *= 0.7
 
         recommendations.append({
@@ -104,18 +107,27 @@ if __name__ == "__main__":
     print(
         f"\nDetected Task Type: {task_type}"
     )
-
+    print("=" * 60)
+    print("LLM OUTPUT")
+    print(task_type)
+    print("=" * 60)
+    
     eligible_engineers = (
         get_eligible_engineers(
             task_type
         )
     )
+    print("Eligible Engineers")
+    print(eligible_engineers)
 
     eligible_names = {
         engineer["engineer"]
         for engineer in eligible_engineers
     }
-
+    
+    print("Eligible Names")
+    print(eligible_names)
+    
     print(
         f"\nEligible Engineers: {len(eligible_names)}"
     )
